@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZAIN.NET — Crypto Scanner (Custom Chart Otomatis)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@3.3.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">📊 Crypto Scanner — <b>ZAIN.NET</b></div>
+    <div class="contact">WA: <a href="https://wa.me/6285231176597" target="_blank">085231176597</a></div>
+  </header>
+
+  <section class="toolbar">
+    <div class="group">
+      <label>Timeframe</label>
+      <select id="tf">
+        <option value="15m">15m</option>
+        <option value="1h" selected>1h</option>
+        <option value="4h">4h</option>
+        <option value="1d">1d</option>
+      </select>
+    </div>
+    <div class="group">
+      <label>Auto Refresh (menit)</label>
+      <input id="autoMin" type="number" min="1" step="1" value="3" />
+    </div>
+    <button id="btnStart" class="btn">▶ Mulai Scan</button>
+    <button id="btnStop" class="btn red">■ Stop</button>
+    <div id="status" class="status"></div>
+  </section>
+
+  <main class="layout">
+    <aside class="left">
+      <div class="panel">
+        <div class="panel-title">Top 50 USDT by Volume</div>
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>#</th><th>Coin</th><th>Harga</th><th>24h %</th><th>Detail</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </aside>
+
+    <section class="right">
+      <div class="panel">
+        <div class="panel-title" id="chartTitle">BTCUSDT — Custom Chart</div>
+        <canvas id="chart" height="320"></canvas>
+        <div class="split">
+          <div class="subpanel">
+            <div class="sub-title">RSI (14)</div>
+            <canvas id="rsiChart" height="140"></canvas>
+          </div>
+          <div class="subpanel">
+            <div class="sub-title">MACD (12,26,9)</div>
+            <canvas id="macdChart" height="140"></canvas>
+          </div>
+        </div>
+        <div id="smartBox" class="smart-box"></div>
+        <div class="tv-link">
+          <a id="tvLink" href="https://www.tradingview.com/chart/?symbol=BINANCE:BTCUSDT" target="_blank">🔗 Buka di TradingView</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    CREATE BY <b>ZAIN.NET</b> • Edukasi, bukan saran finansial.
+  </footer>
+</body>
+</html>
